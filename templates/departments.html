@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Departments - Atlas University{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow eyebrow-light">Academic excellence</p>
+        <h1>Our departments</h1>
+        <p class="lead">Discover the different academic fields and what each department offers.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% for d in departments %}
+        <article class="dept-row {{ 'reverse' if loop.index is even else '' }} reveal">
+            <div class="dept-media">
+                <div class="dept-img" style="background-image:url('{{ url_for('static', filename='images/dept-' ~ ((loop.index0 % 4) + 1) ~ '.jpg') }}')"></div>
+            </div>
+            <div class="dept-text">
+                <p class="eyebrow">Department {{ '%02d' % loop.index }}</p>
+                <h2>{{ d.name }}</h2>
+                <p>{{ d.description }}</p>
+            </div>
+        </article>
+        {% else %}
+        <p class="empty">No departments found.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

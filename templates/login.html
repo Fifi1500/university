@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administrator login - Atlas University</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="auth">
+        <div class="auth-visual" style="--hero-img:url('{{ url_for('static', filename='images/hero.jpg') }}')">
+            <div>
+                <p class="eyebrow eyebrow-light">Atlas University</p>
+                <h2>Manage the university portal</h2>
+                <p>Publish announcements and keep the community informed.</p>
+            </div>
+        </div>
+        <div class="auth-panel">
+            <div class="auth-box">
+                <span class="crest crest-dark">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></svg>
+                </span>
+                <h1>Administrator login</h1>
+                <p class="muted">Sign in to manage announcements.</p>
+
+                {% with messages = get_flashed_messages() %}
+                {% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}
+                {% endwith %}
+
+                <form method="post">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autofocus>
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+
+                    <button type="submit" class="btn btn-navy btn-block">Log in</button>
+                </form>
+                <p class="center"><a href="{{ url_for('home') }}">&larr; Back to the website</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

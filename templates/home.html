@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Home - Atlas University{% endblock %}
+{% block content %}
+
+<section class="hero" style="--hero-img:url('{{ url_for('static', filename='images/hero.jpg') }}')">
+    <div class="container hero-inner">
+        <p class="eyebrow eyebrow-light">Welcome to our university</p>
+        <h1>Knowledge. Innovation. <em>Future.</em></h1>
+        <p class="lead">Discover our academic programmes, explore our departments and stay
+            informed with the latest university news.</p>
+        <div class="hero-actions">
+            <a class="btn btn-gold" href="{{ url_for('departments') }}">Explore Departments &rarr;</a>
+            <a class="btn btn-ghost" href="{{ url_for('news') }}">Latest News</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container intro reveal">
+        <div>
+            <p class="eyebrow">About Atlas University</p>
+            <h2>A place to learn, build and belong</h2>
+        </div>
+        <p>Atlas University is a fictional institution offering programmes in computing,
+           engineering, business and life sciences. Students, teachers and visitors can
+           find our departments and the latest announcements on this portal.</p>
+    </div>
+</section>
+
+<section class="section section-paper">
+    <div class="container">
+        <div class="section-head reveal">
+            <p class="eyebrow">Academic excellence</p>
+            <h2>Explore our departments</h2>
+            <p class="muted">Discover the different academic fields and opportunities.</p>
+        </div>
+        {% if departments %}
+        <div class="card-grid">
+            {% for d in departments %}
+            <a class="dept-card reveal" href="{{ url_for('departments') }}">
+                <div class="dept-media">
+                    <div class="dept-img" style="background-image:url('{{ url_for('static', filename='images/dept-' ~ ((loop.index0 % 4) + 1) ~ '.jpg') }}')"></div>
+                </div>
+                <div class="dept-body">
+                    <h3>{{ d.name }}</h3>
+                    <p>{{ d.description|truncate(110) }}</p>
+                    <span class="link-arrow">Learn more &rarr;</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty">No departments yet.</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <p class="eyebrow">Stay informed</p>
+            <h2>Latest announcements</h2>
+        </div>
+        <div class="news-list">
+            {% for a in announcements %}
+            <article class="news-row reveal">
+                <div class="date-badge">
+                    <strong>{{ a.created_at.strftime('%d') }}</strong>
+                    <span>{{ a.created_at.strftime('%b %Y') }}</span>
+                </div>
+                <div>
+                    <p class="tag">University news</p>
+                    <h3>{{ a.title }}</h3>
+                    <p class="muted">{{ a.content|truncate(150) }}</p>
+                </div>
+            </article>
+            {% else %}
+            <p class="empty">No announcements yet.</p>
+            {% endfor %}
+        </div>
+        <p class="center"><a class="btn btn-outline" href="{{ url_for('news') }}">See all announcements</a></p>
+    </div>
+</section>
+
+{% endblock %}

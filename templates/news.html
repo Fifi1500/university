@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}News - Atlas University{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow eyebrow-light">Stay informed</p>
+        <h1>News &amp; announcements</h1>
+        <p class="lead">The latest updates from across the university.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container news-grid">
+        {% for a in announcements %}
+        <article class="news-card {{ 'featured' if loop.first else '' }} reveal">
+            <p class="tag">{{ 'Latest' if loop.first else 'Announcement' }} &middot; {{ a.created_at.strftime('%d %B %Y') }}</p>
+            <h3>{{ a.title }}</h3>
+            <p>{{ a.content }}</p>
+        </article>
+        {% else %}
+        <p class="empty">No announcements yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}
