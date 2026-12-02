@@ -15,7 +15,7 @@ def init_db():
         with conn.cursor() as cur:
             cur.execute(read_sql("schema.sql"))
             cur.execute("SELECT COUNT(*) AS total FROM departments")
-            if cur.fetchone()["total"] == 0:
+            if cur.fetchone()[0] == 0:
                 cur.execute(read_sql("seed.sql"))
         conn.commit()
     finally:
